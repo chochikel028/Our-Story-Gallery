@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          nblack: '#141414',
+          nred: '#E50914',
+          nredDark: '#B20710',
+          ngray: '#808080',
+        },
+        fontFamily: {
+          sans: ['Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { scrollbar-width: thin; scrollbar-color: #4d4d4d transparent; }
+  ::-webkit-scrollbar { height: 8px; width: 8px; }
+  ::-webkit-scrollbar-thumb { background: #4d4d4d; border-radius: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #141414;
+    font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  /* ---------- Nav ---------- */
+  #navbar {
+    transition: background-color .4s ease, box-shadow .4s ease, backdrop-filter .4s ease;
+    background: linear-gradient(to bottom, rgba(0,0,0,.7) 10%, transparent);
+  }
+  #navbar.scrolled {
+    background-color: rgba(20,20,20,.92);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 2px 14px rgba(0,0,0,.5);
+  }
+  .nav-tab {
+    position: relative;
+    color: #e5e5e5;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color .2s ease;
+  }
+  .nav-tab:hover { color: #b3b3b3; }
+  .nav-tab.active { color: #fff; font-weight: 700; }
+  .nav-tab.active::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -18px;
+    height: 3px;
+    background: #E50914;
+    border-radius: 2px;
+  }
+
+  /* ---------- Hero slideshow ---------- */
+  .hero-slide {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.4s ease-in-out, transform 8s ease-out;
+    transform: scale(1.02);
+  }
+  .hero-slide.active { opacity: 1; transform: scale(1.08); }
+
+  /* ---------- Cards ---------- */
+  .row-track {
+    scroll-snap-type: x proximity;
+  }
+  .media-card {
+    scroll-snap-align: start;
+    transition: transform .35s cubic-bezier(.25,.8,.25,1), z-index 0s;
+    transform-origin: center center;
+    will-change: transform;
+  }
+  .media-card:hover {
+    transform: scale(1.12) translateY(-6px);
+    z-index: 30;
+  }
+  .card-shadow { box-shadow: 0 18px 40px rgba(0,0,0,.7); }
+
+  .delete-btn {
+    opacity: 0;
+    transition: opacity .2s ease, background-color .2s ease;
+  }
+  .media-card:hover .delete-btn { opacity: 1; }
+  .delete-btn:hover { background-color: #E50914; }
+
+  .play-badge {
+    opacity: 0;
+    transition: opacity .25s ease;
+  }
+  .media-card:hover .play-badge { opacity: 1; }
+
+  /* ---------- Add button ---------- */
+  .add-btn {
+    transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+  }
+  .add-btn:hover {
+    transform: scale(1.06);
+    background-color: rgba(255,255,255,.08);
+    border-color: #fff;
+  }
+
+  /* ---------- Modal ---------- */
+  .modal-backdrop {
+    background: rgba(0,0,0,.8);
+    backdrop-filter: blur(3px);
+  }
+  .modal-panel {
+    animation: modalIn .25s cubic-bezier(.25,.8,.25,1);
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(18px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  input[type="text"], input[type="url"], input[type="password"], select, textarea {
+    background: #333;
+    border: 1px solid #4d4d4d;
+    color: #fff;
+  }
+  input[type="text"]::placeholder, input[type="url"]::placeholder, input[type="password"]::placeholder, textarea::placeholder { color: #8c8c8c; }
+  input[type="text"]:focus, input[type="url"]:focus, input[type="password"]:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #E50914;
+    box-shadow: 0 0 0 1px #E50914;
+  }
+
+  .locked-row {
+    transition: background-color .2s ease, border-color .2s ease;
+  }
+  .locked-row:hover {
+    background-color: rgba(255,255,255,.06);
+    border-color: rgba(255,255,255,.3);
+  }
+
+  .private-locked img {
+    filter: blur(22px) saturate(65%) brightness(.75);
+    transform: scale(1.18);
+  }
+  .private-locked:hover {
+    transform: none;
+  }
+
+  .tab-btn {
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+
+  .empty-row {
+    border: 1.5px dashed #333;
+  }
+
+  #toast > div {
+    animation: toastIn .25s ease;
+  }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body class="bg-nblack text-white antialiased">
+
+<!-- ============= NAVBAR ============= -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-40 px-[4%] md:px-[6%] py-4">
+  <div class="flex items-center justify-between gap-6">
+    <div class="flex items-center gap-8">
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="text-nred font-black text-2xl md:text-3xl tracking-tight">OUR STORY</span>
+      </div>
+      <div id="navTabs" class="hidden md:flex items-center gap-6 lg:gap-7 overflow-x-auto">
+        <!-- tabs injected -->
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <button id="manageBtn" class="hidden sm:flex items-center gap-2 border border-white/40 rounded px-3 py-1.5 text-sm font-medium hover:bg-white/10 transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        Add Media
+      </button>
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded bg-gradient-to-br from-nred to-red-800 flex items-center justify-center text-xs font-bold">JO</div>
+        <span class="hidden sm:inline text-sm font-medium text-white/90">JO</span>
+      </div>
+    </div>
+  </div>
+  <!-- mobile tabs -->
+  <div id="navTabsMobile" class="flex md:hidden gap-5 overflow-x-auto mt-3 pb-1"></div>
+</nav>
+
+<!-- ============= HERO ============= -->
+<header class="relative w-full h-[58vh] md:h-[68vh] overflow-hidden">
+  <div id="heroStage" class="absolute inset-0"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-nblack via-nblack/10 to-transparent"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-nblack/40 via-transparent to-nblack/10"></div>
+  <div class="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-nblack to-transparent"></div>
+</header>
+
+<!-- ============= MAIN ============= -->
+<main class="relative z-10 -mt-10 md:-mt-16 pb-24 px-[4%] md:px-[6%] space-y-10 md:space-y-14">
+  <div id="rowsContainer" class="space-y-10 md:space-y-14"></div>
+</main>
+
+<footer class="px-[4%] md:px-[6%] pb-16 pt-10 border-t border-white/10">
+  <p class="max-w-2xl mx-auto text-center text-white/85 text-base md:text-lg italic font-light leading-relaxed">
+    &ldquo;The best part about a year of loving you is knowing I already spent five years learning how to be your favorite person.&rdquo;
+  </p>
+</footer>
+
+<!-- ============= ADD MEDIA MODAL ============= -->
+<div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop px-4">
+  <div class="modal-panel bg-[#181818] w-full max-w-md rounded-md p-6 md:p-8 relative border border-white/10">
+    <button id="closeModal" class="absolute top-4 right-4 text-ngray hover:text-white transition-colors">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <h2 class="text-xl font-bold mb-1">Add to your album</h2>
+    <p class="text-ngray text-sm mb-5">Upload one or more files from your device, or paste links.</p>
+
+    <form id="addForm" class="space-y-4">
+      <div>
+        <label class="block text-xs uppercase tracking-wide text-ngray mb-1.5">Album</label>
+        <select id="albumSelect" class="w-full rounded px-3 py-2.5 text-sm"></select>
+      </div>
+
+      <div>
+        <label class="block text-xs uppercase tracking-wide text-ngray mb-1.5">Title (optional)</label>
+        <input type="text" id="titleInput" placeholder="e.g. Sunset at the beach" class="w-full rounded px-3 py-2.5 text-sm">
+        <p class="text-[11px] text-ngray mt-1">If you're adding several at once, this title is used for all of them.</p>
+      </div>
+
+      <div>
+        <label class="block text-xs uppercase tracking-wide text-ngray mb-1.5">Upload files</label>
+        <input type="file" id="fileInput" accept="image/*,video/*" multiple class="w-full text-sm text-ngray file:mr-3 file:py-2 file:px-3 file:rounded file:border-0 file:bg-white/10 file:text-white file:text-sm hover:file:bg-white/20 file:cursor-pointer cursor-pointer">
+        <p class="text-[11px] text-ngray mt-1">Select as many as you like at once, up to 1000 files per upload (hold Ctrl / Cmd or Shift while picking).</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="h-px bg-white/10 flex-1"></div>
+        <span class="text-xs text-ngray">OR</span>
+        <div class="h-px bg-white/10 flex-1"></div>
+      </div>
+
+      <div>
+        <label class="block text-xs uppercase tracking-wide text-ngray mb-1.5">Paste image / video URLs</label>
+        <textarea id="urlInput" rows="3" placeholder="https://... &#10;https://... &#10;One link per line" class="w-full rounded px-3 py-2.5 text-sm resize-none"></textarea>
+      </div>
+
+      <p id="formError" class="text-nred text-xs hidden"></p>
+
+      <button type="submit" class="w-full bg-nred hover:bg-nredDark transition-colors rounded py-2.5 font-semibold text-sm mt-2">
+        Add to Album
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ============= PRIVATE ALBUM PASSWORD MODAL ============= -->
+<div id="passwordModal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop px-4">
+  <div class="modal-panel bg-[#181818] w-full max-w-sm rounded-md p-6 md:p-8 relative border border-white/10 text-center">
+    <button id="closePasswordModal" class="absolute top-4 right-4 text-ngray hover:text-white transition-colors">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+    </div>
+    <h2 class="text-xl font-bold mb-1">Private Album</h2>
+    <p class="text-ngray text-sm mb-5">Enter the password to view this album.</p>
+    <form id="passwordForm" class="space-y-3">
+      <input type="password" id="passwordInput" placeholder="Password" inputmode="numeric" autocomplete="off" class="w-full rounded px-3 py-2.5 text-sm text-center tracking-[0.3em]">
+      <p id="passwordError" class="text-nred text-xs hidden">Incorrect password. Try again.</p>
+      <button type="submit" class="w-full bg-nred hover:bg-nredDark transition-colors rounded py-2.5 font-semibold text-sm">
+        Unlock
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ============= LIGHTBOX ============= -->
+<div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/95 px-4">
+  <button id="closeLightbox" class="absolute top-5 right-5 text-white/80 hover:text-white z-10">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <div id="lightboxContent" class="max-w-5xl w-full max-h-[85vh] flex items-center justify-center"></div>
+</div>
+
+<!-- ============= VIEW ALL MODAL ============= -->
+<div id="viewAllModal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop px-4 py-8">
+  <div class="modal-panel bg-[#141414] w-full max-w-6xl max-h-[88vh] rounded-md border border-white/10 flex flex-col overflow-hidden">
+    <div class="flex items-center justify-between px-5 md:px-7 py-4 border-b border-white/10 shrink-0">
+      <h2 id="viewAllTitle" class="text-lg md:text-xl font-bold"></h2>
+      <button id="closeViewAll" class="text-ngray hover:text-white transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="viewAllGrid" class="p-5 md:p-7 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4"></div>
+  </div>
+</div>
+
+<!-- ============= TOAST ============= -->
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden max-w-[90vw] sm:max-w-sm"></div>
+
+<script>
+/* =========================================================================
+   DATA MODEL
+   ========================================================================= */
+const STORAGE_KEY = 'myflixAlbumData_v1';
+
+const ALBUM_META = [
+  { id: 'foodtrip',     label: 'Food Trip',     type: 'photo' },
+  { id: 'thanksgiving', label: 'Thanksgiving',  type: 'photo' },
+  { id: 'fromfriends',  label: 'From Friends',  type: 'photo' },
+  { id: 'video',        label: 'Video',         type: 'video' },
+  { id: 'y2025',        label: '2025',          type: 'photo' },
+  { id: 'y2026',        label: '2026',          type: 'photo' },
+  { id: 'private',      label: 'Private',       type: 'photo', private: true },
+];
+
+const PRIVATE_PASSWORD = '072825';
+
+function seedPhotos(seedPrefix, count, ratio = '800/500') {
+  const [w, h] = ratio.split('/');
+  return Array.from({ length: count }, (_, i) => ({
+    id: `${seedPrefix}-${i}`,
+    url: `https://picsum.photos/seed/${seedPrefix}${i}/${w}/${h}`,
+    title: '',
+  }));
+}
+
+const DEFAULT_DATA = {
+  foodtrip: seedPhotos('foodtrip', 8),
+  thanksgiving: seedPhotos('thanks', 7),
+  fromfriends: seedPhotos('friends', 9),
+  video: [
+    { id: 'v-1', url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4', poster: 'https://picsum.photos/seed/flowervid/800/500', title: 'Flower' },
+    { id: 'v-2', url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4', poster: 'https://picsum.photos/seed/fridayvid/800/500', title: 'Friday' },
+    { id: 'v-3', url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/bigbuckbunny.mp4', poster: 'https://picsum.photos/seed/bunnyvid/800/500', title: 'Big Buck Bunny' },
+  ],
+  y2025: seedPhotos('y2025', 8),
+  y2026: seedPhotos('y2026', 6),
+  private: seedPhotos('private', 4),
+};
+
+/* =========================================================================
+   STORAGE (IndexedDB)
+   Photos/videos are stored as base64 data, which fills localStorage's
+   ~5-10MB cap almost immediately. IndexedDB gives each site a much larger
+   quota (typically hundreds of MB to several GB), and we only write the
+   one album that changed instead of re-saving everything each time.
+   ========================================================================= */
+const DB_NAME = 'myflixAlbumDB';
+const DB_VERSION = 1;
+const STORE_NAME = 'albums';
+
+let dbPromise = null;
+function openDB() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) { reject(new Error('IndexedDB unavailable')); return; }
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+  return dbPromise;
+}
+
+function idbGet(key) {
+  return openDB().then(db => new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readonly');
+    const req = tx.objectStore(STORE_NAME).get(key);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  }));
+}
+
+function idbSet(key, value) {
+  return openDB().then(db => new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    tx.objectStore(STORE_NAME).put(value, key);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
+  }));
+}
+
+function idbGetAllKeys() {
+  return openDB().then(db => new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readonly');
+    const req = tx.objectStore(STORE_NAME).getAllKeys();
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  }));
+}
+
+async function loadData() {
+  try {
+    const keys = await idbGetAllKeys();
+    if (keys.length > 0) {
+      const result = {};
+      await Promise.all(ALBUM_META.map(async a => {
+        const val = await idbGet(a.id);
+        result[a.id] = val || [];
+      }));
+      return result;
+    }
+
+    // Nothing in IndexedDB yet — migrate any old localStorage data once, else seed defaults.
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        ALBUM_META.forEach(a => { if (!parsed[a.id]) parsed[a.id] = []; });
+        await Promise.all(ALBUM_META.map(a => idbSet(a.id, parsed[a.id])));
+        localStorage.removeItem(STORAGE_KEY);
+        return parsed;
+      }
+    } catch (e) {
+      console.warn('Could not migrate legacy localStorage data.', e);
+    }
+
+    const defaults = structuredClone(DEFAULT_DATA);
+    await Promise.all(ALBUM_META.map(a => idbSet(a.id, defaults[a.id])));
+    return defaults;
+  } catch (e) {
+    console.warn('Could not read saved album data, using defaults for this session.', e);
+    return structuredClone(DEFAULT_DATA);
+  }
+}
+
+async function saveAlbum(albumId) {
+  try {
+    await idbSet(albumId, state[albumId] || []);
+    return true;
+  } catch (e) {
+    console.warn('Could not save album data (storage limit reached or unavailable).', e);
+    return false;
+  }
+}
+
+let state = structuredClone(DEFAULT_DATA); // placeholder; replaced by loadData() before first render
+
+/* =========================================================================
+   NAV TABS
+   ========================================================================= */
+const navTabs = document.getElementById('navTabs');
+const navTabsMobile = document.getElementById('navTabsMobile');
+
+ALBUM_META.forEach(a => {
+  const tab = document.createElement('button');
+  tab.className = 'nav-tab flex items-center gap-1.5';
+  tab.innerHTML = a.private ? `${iconLockSmall()}<span>${a.label}</span>` : a.label;
+  tab.dataset.target = a.id;
+  tab.addEventListener('click', () => handleTabClick(a));
+  navTabs.appendChild(tab);
+
+  const tabM = document.createElement('button');
+  tabM.className = 'nav-tab text-sm flex items-center gap-1.5';
+  tabM.innerHTML = a.private ? `${iconLockSmall()}<span>${a.label}</span>` : a.label;
+  tabM.dataset.target = a.id;
+  tabM.addEventListener('click', () => handleTabClick(a));
+  navTabsMobile.appendChild(tabM);
+});
+
+function scrollToAlbum(id) {
+  const el = document.getElementById('row-' + id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function handleTabClick(album) {
+  if (album.private && !privateUnlocked) {
+    openPasswordModal(album.id);
+  } else {
+    scrollToAlbum(album.id);
+  }
+}
+
+function setActiveTab(id) {
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.target === id);
+  });
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+
+  let current = ALBUM_META[0].id;
+  for (const a of ALBUM_META) {
+    const el = document.getElementById('row-' + a.id);
+    if (el && el.getBoundingClientRect().top - 140 <= 0) current = a.id;
+  }
+  setActiveTab(current);
+}, { passive: true });
+
+/* =========================================================================
+   RENDER ROWS
+   ========================================================================= */
+const rowsContainer = document.getElementById('rowsContainer');
+
+function iconPlay() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`;
+}
+function iconTrash() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m2 0v14a1 1 0 01-1 1H7a1 1 0 01-1-1V6h12z"/></svg>`;
+}
+function iconPlus() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>`;
+}
+function iconLock() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>`;
+}
+function iconLockSmall() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>`;
+}
+function iconGrid() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`;
+}
+
+function renderAll() {
+  rowsContainer.innerHTML = '';
+  ALBUM_META.forEach(album => renderRow(album));
+}
+
+function renderRow(album) {
+  const items = state[album.id] || [];
+  const locked = !!(album.private && !privateUnlocked);
+
+  const section = document.createElement('section');
+  section.id = 'row-' + album.id;
+  section.className = 'scroll-mt-32';
+
+  section.innerHTML = `
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-lg md:text-2xl font-bold tracking-tight flex items-center gap-2">
+        <span>${album.label}</span>
+        ${album.private ? `<span class="text-ngray">${iconLockSmall()}</span>` : ''}
+      </h2>
+      <button data-add="${album.id}" class="add-btn flex items-center gap-1.5 text-sm text-ngray border border-white/25 rounded px-3 py-1.5">
+        ${locked ? iconLock() + '<span class="hidden sm:inline">Unlock</span>' : iconPlus() + '<span class="hidden sm:inline">Add Media</span>'}
+      </button>
+    </div>
+    <div class="row-track flex gap-2.5 md:gap-3 overflow-x-auto pb-4 -mx-1 px-1"></div>
+  `;
+
+  const track = section.querySelector('.row-track');
+
+  if (items.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-row shrink-0 w-full h-40 md:h-52 rounded-md flex flex-col items-center justify-center text-ngray gap-2' + (locked ? ' cursor-pointer' : '');
+    if (locked) {
+      empty.innerHTML = `
+        <div class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center mb-1">${iconLock()}</div>
+        <span class="text-sm text-white/85 font-medium">This album is locked</span>
+        <span class="text-xs text-ngray">Tap to enter password</span>
+      `;
+      empty.addEventListener('click', () => openPasswordModal(album.id));
+    } else {
+      empty.innerHTML = `<span class="text-sm">Nothing here yet</span><span class="text-xs">Click "Add Media" to start this album</span>`;
+    }
+    track.appendChild(empty);
+  } else {
+    const ROW_LIMIT = 5;
+    const visibleItems = locked ? items : items.slice(0, ROW_LIMIT);
+    visibleItems.forEach(item => track.appendChild(buildCard(album, item, locked)));
+    if (!locked && items.length > ROW_LIMIT) {
+      track.appendChild(buildViewAllCard(album, items.length));
+    }
+  }
+
+  section.querySelector('[data-add]').addEventListener('click', () => {
+    if (locked) openPasswordModal(album.id);
+    else openAddModal(album.id);
+  });
+
+  rowsContainer.appendChild(section);
+}
+
+function buildCard(album, item, locked) {
+  const card = document.createElement('div');
+  card.className = 'media-card card-shadow relative shrink-0 w-[46vw] sm:w-52 md:w-60 h-40 md:h-52 rounded-md overflow-hidden bg-[#222] cursor-pointer' + (locked ? ' private-locked' : '');
+
+  const thumbUrl = album.type === 'video' ? (item.poster || item.url) : item.url;
+
+  card.innerHTML = `
+    <img src="${thumbUrl}" alt="${locked ? 'Locked photo' : escapeHtml(item.title || album.label)}" class="w-full h-full object-cover pointer-events-none" loading="lazy" onerror="this.style.opacity=0.15">
+    <div class="absolute inset-0 flex items-end pointer-events-none bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+    ${!locked && item.title ? `<div class="absolute bottom-2 left-2.5 right-2.5 text-xs font-medium text-white/95 truncate">${escapeHtml(item.title)}</div>` : ''}
+    ${!locked && album.type === 'video' ? `<div class="play-badge absolute inset-0 flex items-center justify-center"><div class="w-11 h-11 rounded-full bg-black/50 border border-white/70 flex items-center justify-center">${iconPlay()}</div></div>` : ''}
+    ${locked ? `<div class="absolute inset-0 flex items-center justify-center bg-black/30"><div class="w-9 h-9 rounded-full bg-black/55 border border-white/40 flex items-center justify-center">${iconLock()}</div></div>` : ''}
+    ${!locked ? `<button class="delete-btn absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/60 flex items-center justify-center text-white z-10">${iconTrash()}</button>` : ''}
+  `;
+
+  if (locked) {
+    card.addEventListener('click', () => openPasswordModal(album.id));
+  } else {
+    card.querySelector('.delete-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      deleteItem(album.id, item.id);
+    });
+    card.addEventListener('click', () => openLightbox(album, item));
+  }
+
+  return card;
+}
+
+function buildViewAllCard(album, totalCount) {
+  const card = document.createElement('div');
+  card.className = 'media-card card-shadow relative shrink-0 w-[46vw] sm:w-52 md:w-60 h-40 md:h-52 rounded-md overflow-hidden bg-[#1c1c1c] border border-white/10 cursor-pointer flex flex-col items-center justify-center gap-2 hover:bg-[#242424] hover:border-white/30 transition-colors';
+  card.innerHTML = `
+    <div class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center">${iconGrid()}</div>
+    <span class="text-sm font-semibold text-white/90">View All</span>
+    <span class="text-xs text-ngray">${totalCount} items</span>
+  `;
+  card.addEventListener('click', () => openViewAll(album));
+  return card;
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function deleteItem(albumId, itemId) {
+  state[albumId] = (state[albumId] || []).filter(i => i.id !== itemId);
+  renderRow(ALBUM_META.find(a => a.id === albumId));
+  const oldSection = document.getElementById('row-' + albumId);
+  // renderRow appended a new section at the end; replace old with new in place
+  const newSection = rowsContainer.lastElementChild;
+  rowsContainer.insertBefore(newSection, oldSection);
+  oldSection.remove();
+  rebuildHeroPool();
+  refreshViewAllIfOpen(albumId);
+  saveAlbum(albumId); // best-effort persistence; UI is already updated
+}
+
+/* =========================================================================
+   TOAST
+   ========================================================================= */
+const toastEl = document.getElementById('toast');
+let toastTimer = null;
+
+function showToast(message, isWarning) {
+  clearTimeout(toastTimer);
+  toastEl.innerHTML = `
+    <div class="rounded-md px-4 py-3 text-sm shadow-lg border ${isWarning ? 'bg-[#3a1414] border-nred/50 text-white' : 'bg-[#1f1f1f] border-white/15 text-white'}">
+      ${escapeHtml(message)}
+    </div>
+  `;
+  toastEl.classList.remove('hidden');
+  toastTimer = setTimeout(() => toastEl.classList.add('hidden'), isWarning ? 6000 : 3500);
+}
+
+/* =========================================================================
+   ADD MEDIA MODAL
+   ========================================================================= */
+const addModal = document.getElementById('addModal');
+const albumSelect = document.getElementById('albumSelect');
+const addForm = document.getElementById('addForm');
+const fileInput = document.getElementById('fileInput');
+const urlInput = document.getElementById('urlInput');
+const titleInput = document.getElementById('titleInput');
+const formError = document.getElementById('formError');
+
+ALBUM_META.forEach(a => {
+  const opt = document.createElement('option');
+  opt.value = a.id;
+  opt.textContent = `${a.label}${a.private ? ' 🔒' : ''} (${a.type === 'video' ? 'video' : 'photo'})`;
+  albumSelect.appendChild(opt);
+});
+
+function openAddModal(preselectId) {
+  formError.classList.add('hidden');
+  addForm.reset();
+  if (preselectId) albumSelect.value = preselectId;
+  addModal.classList.remove('hidden');
+  addModal.classList.add('flex');
+}
+function closeAddModal() {
+  addModal.classList.add('hidden');
+  addModal.classList.remove('flex');
+}
+document.getElementById('manageBtn').addEventListener('click', () => openAddModal(ALBUM_META[0].id));
+document.getElementById('closeModal').addEventListener('click', closeAddModal);
+addModal.addEventListener('click', (e) => { if (e.target === addModal) closeAddModal(); });
+
+const MAX_BATCH_SIZE = 1000;
+
+addForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  formError.classList.add('hidden');
+
+  const albumId = albumSelect.value;
+  const album = ALBUM_META.find(a => a.id === albumId);
+  const title = titleInput.value.trim();
+  const files = Array.from(fileInput.files || []);
+  const urls = urlInput.value
+    .split(/\n|,/)
+    .map(u => u.trim())
+    .filter(Boolean);
+
+  if (album.private && !privateUnlocked) {
+    closeAddModal();
+    openPasswordModal(null);
+    return;
+  }
+
+  if (files.length === 0 && urls.length === 0) {
+    formError.textContent = 'Please upload at least one file or paste at least one URL.';
+    formError.classList.remove('hidden');
+    return;
+  }
+
+  const total = files.length + urls.length;
+
+  if (total > MAX_BATCH_SIZE) {
+    formError.textContent = `You can add up to ${MAX_BATCH_SIZE} items at once. You selected ${total} — please remove ${total - MAX_BATCH_SIZE} and try again.`;
+    formError.classList.remove('hidden');
+    return;
+  }
+
+  const titleFor = (i) => total > 1 && title ? `${title} (${i + 1})` : title;
+
+  const submitBtn = addForm.querySelector('button[type="submit"]');
+  const originalBtnText = submitBtn.textContent;
+  submitBtn.disabled = true;
+
+  let readCount = 0;
+  const updateProgress = () => {
+    readCount++;
+    submitBtn.textContent = files.length > 0 ? `Adding\u2026 ${readCount}/${total}` : 'Adding\u2026';
+  };
+
+  const fileReadPromises = files.map((file, i) => new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = () => { updateProgress(); resolve({ url: reader.result, title: titleFor(i), isVideo: file.type.startsWith('video') }); };
+    reader.onerror = () => { updateProgress(); resolve(null); };
+    reader.readAsDataURL(file);
+  }));
+
+  submitBtn.textContent = files.length > 0 ? `Adding\u2026 0/${total}` : 'Adding\u2026';
+
+  Promise.all(fileReadPromises).then(async (fileResults) => {
+    const urlItems = urls.map((u, i) => ({
+      url: u,
+      title: titleFor(files.length + i),
+      isVideo: /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(u),
+    }));
+
+    const items = [...fileResults.filter(Boolean), ...urlItems];
+
+    if (items.length === 0) {
+      formError.textContent = 'Could not read the selected files. Please try again.';
+      formError.classList.remove('hidden');
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+      return;
+    }
+
+    const result = await addMediaItems(album, items);
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalBtnText;
+    closeAddModal();
+
+    if (result.saved) {
+      showToast(`Added ${items.length} item${items.length > 1 ? 's' : ''} to ${album.label}.`);
+    } else {
+      showToast(`Added ${items.length} item${items.length > 1 ? 's' : ''}, but they couldn't be saved to your browser's storage so they won't survive a refresh. Your device storage may be full — try freeing up space or adding fewer/smaller files at a time.`, true);
+    }
+  });
+});
+
+async function addMediaItems(album, items) {
+  if (!state[album.id]) state[album.id] = [];
+
+  items.forEach(({ url, title, isVideo }) => {
+    const treatAsVideo = album.type === 'video' || isVideo;
+    const newItem = {
+      id: 'item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+      url,
+      title: title || '',
+    };
+    if (treatAsVideo) newItem.poster = ''; // no auto poster for uploads; falls back to video element frame via CSS bg
+    state[album.id].unshift(newItem);
+  });
+
+  renderRow(album);
+  const idx = ALBUM_META.findIndex(a => a.id === album.id);
+  const newSection = rowsContainer.lastElementChild;
+  const referenceNode = rowsContainer.children[idx] || null;
+  if (referenceNode && referenceNode !== newSection) {
+    rowsContainer.insertBefore(newSection, referenceNode);
+  }
+  document.querySelectorAll('#row-' + album.id).forEach((el, i) => { if (i > 0) el.remove(); });
+
+  rebuildHeroPool();
+  refreshViewAllIfOpen(album.id);
+
+  const saved = await saveAlbum(album.id);
+  return { saved };
+}
+
+/* =========================================================================
+   PRIVATE ALBUM PASSWORD GATE
+   ========================================================================= */
+let privateUnlocked = false;
+let pendingPrivateAlbumId = null;
+
+const passwordModal = document.getElementById('passwordModal');
+const passwordForm = document.getElementById('passwordForm');
+const passwordInput = document.getElementById('passwordInput');
+const passwordError = document.getElementById('passwordError');
+
+function openPasswordModal(albumId) {
+  pendingPrivateAlbumId = albumId;
+  passwordError.classList.add('hidden');
+  passwordForm.reset();
+  passwordModal.classList.remove('hidden');
+  passwordModal.classList.add('flex');
+  setTimeout(() => passwordInput.focus(), 50);
+}
+function closePasswordModal() {
+  passwordModal.classList.add('hidden');
+  passwordModal.classList.remove('flex');
+}
+document.getElementById('closePasswordModal').addEventListener('click', closePasswordModal);
+passwordModal.addEventListener('click', (e) => { if (e.target === passwordModal) closePasswordModal(); });
+
+passwordForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (passwordInput.value === PRIVATE_PASSWORD) {
+    privateUnlocked = true;
+    closePasswordModal();
+    refreshPrivateRow();
+    if (pendingPrivateAlbumId) scrollToAlbum(pendingPrivateAlbumId);
+  } else {
+    passwordError.classList.remove('hidden');
+    passwordInput.value = '';
+    passwordInput.focus();
+  }
+});
+
+function refreshPrivateRow() {
+  const album = ALBUM_META.find(a => a.id === 'private');
+  renderRow(album);
+  const idx = ALBUM_META.findIndex(a => a.id === 'private');
+  const newSection = rowsContainer.lastElementChild;
+  const referenceNode = rowsContainer.children[idx] || null;
+  if (referenceNode && referenceNode !== newSection) {
+    rowsContainer.insertBefore(newSection, referenceNode);
+  }
+  document.querySelectorAll('#row-private').forEach((el, i) => { if (i > 0) el.remove(); });
+}
+
+/* =========================================================================
+   LIGHTBOX
+   ========================================================================= */
+const lightbox = document.getElementById('lightbox');
+const lightboxContent = document.getElementById('lightboxContent');
+
+function openLightbox(album, item) {
+  lightboxContent.innerHTML = '';
+  if (album.type === 'video') {
+    const video = document.createElement('video');
+    video.src = item.url;
+    video.controls = true;
+    video.autoplay = true;
+    video.className = 'max-h-[85vh] max-w-full rounded';
+    lightboxContent.appendChild(video);
+  } else {
+    const img = document.createElement('img');
+    img.src = item.url;
+    img.className = 'max-h-[85vh] max-w-full object-contain rounded';
+    lightboxContent.appendChild(img);
+  }
+  lightbox.classList.remove('hidden');
+  lightbox.classList.add('flex');
+}
+function closeLightboxFn() {
+  lightbox.classList.add('hidden');
+  lightbox.classList.remove('flex');
+  lightboxContent.innerHTML = '';
+}
+document.getElementById('closeLightbox').addEventListener('click', closeLightboxFn);
+lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightboxFn(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { closeLightboxFn(); closeAddModal(); closePasswordModal(); closeViewAllFn(); }
+});
+
+/* =========================================================================
+   VIEW ALL MODAL
+   ========================================================================= */
+const viewAllModal = document.getElementById('viewAllModal');
+const viewAllTitle = document.getElementById('viewAllTitle');
+const viewAllGrid = document.getElementById('viewAllGrid');
+let currentViewAllAlbumId = null;
+
+function openViewAll(album) {
+  const items = state[album.id] || [];
+  currentViewAllAlbumId = album.id;
+  viewAllTitle.textContent = `${album.label} \u2014 ${items.length} item${items.length !== 1 ? 's' : ''}`;
+  viewAllGrid.innerHTML = '';
+  if (items.length === 0) {
+    viewAllGrid.innerHTML = `<p class="col-span-full text-ngray text-sm py-8 text-center">Nothing here yet.</p>`;
+  } else {
+    items.forEach(item => {
+      const card = buildCard(album, item, false);
+      card.classList.remove('shrink-0', 'w-[46vw]', 'sm:w-52', 'md:w-60');
+      card.classList.add('w-full');
+      viewAllGrid.appendChild(card);
+    });
+  }
+  viewAllModal.classList.remove('hidden');
+  viewAllModal.classList.add('flex');
+}
+function closeViewAllFn() {
+  viewAllModal.classList.add('hidden');
+  viewAllModal.classList.remove('flex');
+  currentViewAllAlbumId = null;
+}
+function refreshViewAllIfOpen(albumId) {
+  if (currentViewAllAlbumId === albumId) {
+    const album = ALBUM_META.find(a => a.id === albumId);
+    if (album) openViewAll(album);
+  }
+}
+document.getElementById('closeViewAll').addEventListener('click', closeViewAllFn);
+viewAllModal.addEventListener('click', (e) => { if (e.target === viewAllModal) closeViewAllFn(); });
+
+/* =========================================================================
+   HERO SLIDESHOW
+   ========================================================================= */
+const heroStage = document.getElementById('heroStage');
+let heroPool = [];
+let heroIndex = 0;
+let heroTimer = null;
+const heroSlideEls = [];
+
+function rebuildHeroPool() {
+  const pool = [];
+  ALBUM_META.forEach(a => {
+    if (a.private) return; // keep private album out of the public hero slideshow
+    (state[a.id] || []).forEach(item => {
+      const img = a.type === 'video' ? (item.poster || null) : item.url;
+      if (img) pool.push(img);
+    });
+  });
+  // shuffle
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  heroPool = pool.slice(0, 12);
+  initHeroStage();
+}
+
+function initHeroStage() {
+  heroStage.innerHTML = '';
+  heroSlideEls.length = 0;
+  if (heroPool.length === 0) return;
+
+  heroPool.forEach((url, i) => {
+    const div = document.createElement('div');
+    div.className = 'hero-slide' + (i === 0 ? ' active' : '');
+    div.style.backgroundImage = `url('${url}')`;
+    heroStage.appendChild(div);
+    heroSlideEls.push(div);
+  });
+
+  heroIndex = 0;
+  clearInterval(heroTimer);
+  if (heroPool.length > 1) {
+    heroTimer = setInterval(advanceHero, 3000);
+  }
+}
+
+function advanceHero() {
+  if (heroSlideEls.length === 0) return;
+  heroSlideEls[heroIndex].classList.remove('active');
+  heroIndex = (heroIndex + 1) % heroSlideEls.length;
+  heroSlideEls[heroIndex].classList.add('active');
+}
+
+/* =========================================================================
+   INIT
+   ========================================================================= */
+async function init() {
+  state = await loadData();
+  renderAll();
+  rebuildHeroPool();
+  setActiveTab(ALBUM_META[0].id);
+}
+init();
+</script>
+</body>
+</html>
